@@ -19,7 +19,7 @@ Simulate a dropped and a launched object with air drag, verify results, then max
 |--------|-------|---------|
 | Best angle, no drag | 45° | Matches theoretical value |
 | Best angle, drag (5° steps) | 40° | Coarse sweep from 5° to 85° |
-| Best angle, drag (1° steps) | 39° | Zoomed in around the peak |
+| Best angle, drag (1° steps) | 40° | Zoomed in around the peak |
 | No-drag range at 45° | 254.9 m | Exact formula gives 255.1 m |
 
 ![Range vs. launch angle](range_vs_angle.png)
