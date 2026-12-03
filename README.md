@@ -6,8 +6,8 @@ Simulate a dropped and a launched object with air drag, verify results, then max
 
 | Step | Script | Output |
 |------|--------|--------|
-| Validate the method | `drop.py` | Error table + terminal velocity check (printed) |
-| Simulate and optimize | `2dproj.py` | Best launch angle (printed) + `range_vs_angle.png` |
+| Check that method works | `drop.py` | Error table + terminal velocity check |
+| Run simulation and optimize | `2dproj.py` | Best launch angle + `range_vs_angle.png` |
 
 **Model:** Euler integration with quadratic drag.
 
@@ -27,13 +27,8 @@ Simulate a dropped and a launched object with air drag, verify results, then max
 ## Quick start
 
 ```
-# 1. Install
 pip install matplotlib
-
-# 2. Validate the method on a simple 1D drop
 python3 drop.py
-
-# 3. Run the 2D projectile launch and angle optimization
 python3 2dproj.py
 ```
 
@@ -44,7 +39,7 @@ You'll see the verification table, the best angles, and a saved plot.
 ### Simulation
 - Each time step (dt = 0.01 s): compute acceleration, update velocity, then update position.
 - **Drop:** a = -g + k·v² (drag opposes motion).
-- **2D:** ax = -k·speed·vx and ay = -g - k·speed·vy, where speed = √(vx² + vy²).
+- **2D Projectile:** ax = -k·speed·vx and ay = -g - k·speed·vy, where speed = √(vx² + vy²).
 - **Drag constant:** k = ½·ρ·C_d·A/m (a baseball's k-value is roughly 0.007).
 - The simulation stops when the object reaches the ground.
 
@@ -100,8 +95,8 @@ physics-sim/
 
 - Constant drag coefficient and air density (no altitude effects)
 - No wind or spin; flat ground; launch from y = 0
-- Euler's method is first-order, so error scales roughly with dt
-- The range curve is flat near the peak, so 39° vs. 40° differs by very little
+- Euler's method is first-order, so error increases proportionally with dt
+- The range curve is flat near the peak, so coarse and fine optimal angles differ by very little
 
 ## What I Learned
 
