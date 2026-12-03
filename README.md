@@ -95,7 +95,7 @@ physics-sim/
 
 - Constant drag coefficient and air density (no altitude effects)
 - No wind or spin; flat ground; launch from y = 0
-- With Euler's method, so error increases proportionally with dt
+- With Euler's method, error increases proportionally with dt
 - The range curve is flat near the peak, so coarse and fine optimal angles differ by very little
 
 ## What I Learned
